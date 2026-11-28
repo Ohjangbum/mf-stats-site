@@ -1,0 +1,200 @@
+/* DataNusa — the look of the site. System fonts only: nothing is fetched
+   from the network, so the site works offline and loads fast. */
+
+:root {
+  --ink: #17324a;
+  --muted: #5d7386;
+  --line: #dfe7ee;
+  --card: #ffffff;
+  --bg: #f2f6f8;
+  --teal: #0f766e;
+  --teal-dark: #0b5d57;
+  --amber: #d97706;
+  --rose: #be123c;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+a { color: var(--teal); }
+
+/* --- header --- */
+.site-header {
+  background: var(--ink);
+  color: #fff;
+  padding: 0 20px;
+}
+.site-header .wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+.brand span { color: #fbbf24; }
+.site-nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.site-nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.site-nav a:hover { background: #24445f; color: #fff; }
+.site-nav a.active { background: var(--teal); color: #fff; }
+
+/* --- layout --- */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+main { padding: 28px 0 48px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 22px; margin: 28px 0 10px; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+.lede { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0 0 20px; }
+section { margin-bottom: 8px; }
+
+/* --- cards --- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.card .label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+.card .value { font-size: 30px; font-weight: 800; line-height: 1.15; margin: 4px 0; }
+.card .note { font-size: 13px; color: var(--muted); }
+.card .source { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+/* --- panels and charts --- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+.panel p { margin: 6px 0; }
+.panel .source { font-size: 12px; color: var(--muted); }
+canvas.chart { width: 100%; display: block; }
+.chart-note { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+/* --- tables --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.you td { font-weight: 700; background: #fff7e6; }
+tr:hover td { background: #f7fafb; }
+
+/* --- controls --- */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+.tab {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.search {
+  width: 100%;
+  max-width: 340px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 15px;
+  margin: 10px 0 4px;
+}
+.sort-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.callout {
+  border-left: 4px solid var(--amber);
+  background: #fffbeb;
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0;
+}
+.callout p { margin: 4px 0; }
+.pill {
+  display: inline-block;
+  background: #e6f4f2;
+  color: var(--teal-dark);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.two-col .panel { margin: 0; }
+
+/* --- footer --- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: #fff;
+  padding: 22px 0 30px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.site-footer p { max-width: 1080px; margin: 4px auto; padding: 0 20px; }
+
+/* Keyboard users get a visible focus ring on every control. */
+.tab:focus-visible,
+.site-nav a:focus-visible,
+.sort-btn:focus-visible,
+.search:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* --- phone layout --- */
+@media (max-width: 720px) {
+  h1 { font-size: 26px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .two-col { grid-template-columns: 1fr; }
+  .site-header .wrap { gap: 8px; }
+  .site-nav { margin-left: 0; }
+  .site-nav a { padding: 6px 9px; font-size: 14px; }
+  main { padding: 20px 0 36px; }
+  th, td { padding: 7px 6px; font-size: 14px; }
+}
